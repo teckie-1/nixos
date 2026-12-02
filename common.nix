@@ -5,12 +5,16 @@
 
   nixpkgs.overlays = [
     (final: prev: { skykeep = prev.callPackage ./pkgs/skykeep.nix {}; })
-    (final: prev: {
-      fluxer-bin = (import nixpkgs-unstable {
-        system = prev.stdenv.hostPlatform.system;
-        config.allowUnfree = true;
-      }).fluxer-bin;
-    })
+    (final: prev:
+      let
+        unstable = import nixpkgs-unstable {
+          system = prev.stdenv.hostPlatform.system;
+          config.allowUnfree = true;
+        };
+      in {
+        fluxer-bin = unstable.fluxer-bin;
+        claude-code = unstable.claude-code;
+      })
   ];
 
   home-manager.useGlobalPkgs = true;
