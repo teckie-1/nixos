@@ -362,6 +362,7 @@
     yubioath-flutter
     weechat
     rustdesk
+    eddie
 
 
 
