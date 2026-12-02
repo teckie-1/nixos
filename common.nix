@@ -367,6 +367,7 @@
     weechat
     rustdesk
     eddie
+    qFlipper
 
 
 
