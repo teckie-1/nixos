@@ -1,10 +1,16 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, nixpkgs-unstable, ... }:
 
 {
   imports = [ ./modules/kitty.nix ./modules/printing.nix ];
 
   nixpkgs.overlays = [
     (final: prev: { skykeep = prev.callPackage ./pkgs/skykeep.nix {}; })
+    (final: prev: {
+      fluxer-bin = (import nixpkgs-unstable {
+        system = prev.stdenv.hostPlatform.system;
+        config.allowUnfree = true;
+      }).fluxer-bin;
+    })
   ];
 
   home-manager.useGlobalPkgs = true;
@@ -344,6 +350,7 @@
     yubikey-manager
     bat
     vesktop
+    fluxer-bin
     nmap
     imv
     gimp
