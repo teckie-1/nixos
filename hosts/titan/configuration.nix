@@ -4,6 +4,7 @@
   imports = [
     ./hardware-configuration.nix
     ../../common.nix
+    ../../modules/airvpn-torrent.nix
   ];
 
 
