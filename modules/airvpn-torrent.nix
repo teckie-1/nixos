@@ -68,8 +68,17 @@ in
   # Forward localhost:8080 on the host to the web UI inside the namespace
   systemd.sockets.qbittorrent-proxy = {
     wantedBy = [ "sockets.target" ];
-    listenStreams = [ "127.0.0.1:${toString webPort}" ];
+    listenStreams = [
+      "127.0.0.1:${toString webPort}"
+      "192.168.0.71:${toString webPort}"
+    ];
+    # bind even if the LAN address isn't up yet at boot
+    socketConfig.FreeBind = true;
   };
+
+  # allow it on the wired interface only
+  networking.firewall.interfaces.enp7s0.allowedTCPPorts = [ webPort ];
+
   systemd.services.qbittorrent-proxy = {
     requires = [ "qbittorrent.service" "qbittorrent-proxy.socket" ];
     after = [ "qbittorrent.service" "qbittorrent-proxy.socket" ];
