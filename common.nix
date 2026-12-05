@@ -26,6 +26,7 @@
       package = pkgs.adwaita-icon-theme;
       name = "Adwaita";
       size = 24;
+      enable = true;
     };
 
     systemd.user.services.hyprpolkitagent = {
