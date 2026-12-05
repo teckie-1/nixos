@@ -88,6 +88,7 @@
           ssh = "kitty +kitten ssh";
           update-thinkcentre = "nixos-rebuild switch --flake ~/.nixos-config#thinkcentre --target-host thinkcentre --ask-sudo-password";
           update-titan = "nixos-rebuild switch --flake ~/.nixos-config#titan --target-host titan --ask-sudo-password";
+          update-cheryl = "nixos-rebuild switch --flake ~/.nixos-config#cheryl-laptop --target-host root@192.168.0.25";
           gta6 = "shell nixpkgs#appimage-run nixpkgs#git nixpkgs#cargo nixpkgs#rustc nixpkgs#gcc -c appimage-run ./VILauncher_2.2.1_amd64.AppImage";
         };
         initContent = lib.mkMerge [
