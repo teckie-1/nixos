@@ -1,9 +1,8 @@
 { config, pkgs, ... }:
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nix.settings.trusted-users = [ "root" "cheryl" ];
 
-  # Apps: Bazaar + Flathub, auto-updated weekly
+  # Apps: GNOME Software + Flathub, auto-updated weekly
   services.flatpak.enable = true;
   services.flatpak.update.auto = {
     enable = true;
@@ -11,7 +10,20 @@
   };
 
   environment.systemPackages = with pkgs; [ git rustdesk ];
-  services.openssh.enable = true;
+
+  # SSH: keys only
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+    };
+  };
+
+  users.users.root.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGsTUFEZmCmOFWK4/IIFszNYGnFjEjbY5zmIAME4jyW2 yubikey-1"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC4eoz7dCBcU3Ai0eC5ewBvZbVDO8Q8Cb4OrL2/NIq2O yubikey-2"
+  ];
 
   # OS: pulls YOUR repo nightly, applies on next reboot
   system.autoUpgrade = {
@@ -25,6 +37,6 @@
   nix.gc = {
     automatic = true;
     dates = "weekly";
-    options = "--delete-older-than 14d";
+    options = "--delete-older-than 30d";
   };
 }
