@@ -1,7 +1,7 @@
 { config, pkgs, lib, nixpkgs-unstable, ... }:
 
 {
-  imports = [ ./modules/kitty.nix ./modules/printing.nix ];
+  imports = [ ./modules/kitty.nix ./modules/printing.nix ./modules/gitleaks-hook.nix ];
 
   nixpkgs.overlays = [
     (final: prev: { skykeep = prev.callPackage ./pkgs/skykeep.nix {}; })
