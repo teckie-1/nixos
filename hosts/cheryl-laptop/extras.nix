@@ -1,6 +1,7 @@
 { config, pkgs, ... }:
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.trusted-users = [ "root" "cheryl" ];
 
   # Apps: Bazaar + Flathub, auto-updated weekly
   services.flatpak.enable = true;
