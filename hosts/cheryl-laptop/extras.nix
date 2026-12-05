@@ -15,7 +15,7 @@
   # OS: pulls YOUR repo nightly, applies on next reboot
   system.autoUpgrade = {
     enable = true;
-    flake = "git+https://git.teckie1.com/prime/nixos.git#cheryl-laptop";
+    flake = "github:teckie-1/nixos#cheryl-laptop";
     dates = "04:00";
     randomizedDelaySec = "45min";
     operation = "boot";
