@@ -10,7 +10,7 @@
     onCalendar = "weekly";
   };
 
-  environment.systemPackages = with pkgs; [ bazaar git rustdesk ];
+  environment.systemPackages = with pkgs; [ git rustdesk ];
   services.openssh.enable = true;
 
   # OS: pulls YOUR repo nightly, applies on next reboot
