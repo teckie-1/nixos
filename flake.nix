@@ -1,5 +1,5 @@
 {
-  description = "NixOS configuration for t480, titan and, thinkcentre";
+  description = "NixOS configuration for t480, titan, thinkcentre, and cheryl-laptop";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
@@ -12,9 +12,10 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-flatpak.url = "github:gmodena/nix-flatpak";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, ... }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, nix-flatpak, ... }: {
     nixosConfigurations.t480 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit nixpkgs-unstable; };
@@ -40,5 +41,14 @@
           ./hosts/thinkcentre/configuration.nix
         ];
       };
+
+    nixosConfigurations.cheryl-laptop = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        nix-flatpak.nixosModules.nix-flatpak
+        ./hosts/cheryl-laptop/configuration.nix
+        ./hosts/cheryl-laptop/extras.nix
+      ];
+    };
   };
 }
