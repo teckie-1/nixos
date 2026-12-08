@@ -22,6 +22,14 @@
   home-manager.users.prime = { ... }: {
     home.stateVersion = "26.05";
 
+    home.packages = [
+      (pkgs.writeShellApplication {
+          name = "share";
+          runtimeInputs = with pkgs; [ rclone zip ];
+          text = builtins.readFile ./dotfiles/scripts/share.sh;
+        })
+    ];
+
     home.pointerCursor = {
       package = pkgs.adwaita-icon-theme;
       name = "Adwaita";
