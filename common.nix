@@ -223,6 +223,12 @@
       settings.default_session.command = "${pkgs.noctalia-greeter}/bin/noctalia-greeter-session";
   };
 
+  # -----TAILSCALE-----
+  services.tailscale = {
+      enable = true;
+      openFirewall = true;
+    };
+
   systemd.tmpfiles.packages = [ pkgs.noctalia-greeter ];
 
   # Let gpu-screen-recorder's KMS capture helper run as root without a
