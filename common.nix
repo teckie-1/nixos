@@ -326,6 +326,7 @@
   };
 
   programs.zsh.enable = true;
+  programs.direnv.enable = true;
 
   # ENVIRONMENT / systempackages
   environment.systemPackages = with pkgs; [
