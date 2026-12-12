@@ -243,6 +243,16 @@
         return polkit.Result.YES;
       }
     });
+
+    // Noctalia greeter appearance sync (wallpaper/theme) without a password.
+    // Scoped to this one action; the policy pins the helper binary and --sync.
+    polkit.addRule(function(action, subject) {
+      if (action.id == "org.noctalia.greeter.sync-appearance" &&
+          subject.isInGroup("wheel") &&
+          subject.local && subject.active) {
+        return polkit.Result.YES;
+      }
+    });
   '';
 
   # Set your time zone.
