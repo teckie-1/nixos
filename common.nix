@@ -227,6 +227,7 @@
   services.tailscale = {
       enable = true;
       openFirewall = true;
+      extraSetFlags = [ "--accept-dns=false" ];
     };
 
   systemd.tmpfiles.packages = [ pkgs.noctalia-greeter ];
