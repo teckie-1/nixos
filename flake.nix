@@ -50,6 +50,7 @@
         nix-flatpak.nixosModules.nix-flatpak
         ./hosts/cheryl-laptop/configuration.nix
         ./hosts/cheryl-laptop/extras.nix
+        ./modules/skykeep.nix
       ];
     };
   };
