@@ -397,6 +397,7 @@
     rustdesk
     eddie
     qFlipper
+    backblaze-b2
 
 
 
