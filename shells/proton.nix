@@ -7,7 +7,7 @@ let
     config.allowUnfree = true;
   };
 in pkgs.mkShell {
-  packages = with pkgs; [ umu-launcher winetricks mangohud ];
+  packages = with pkgs; [ umu-launcher winetricks mangohud git ];
   shellHook = ''
     export WINEPREFIX="$PWD/prefix"
     export PROTONPATH=GE-Proton
