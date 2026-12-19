@@ -1,5 +1,6 @@
 # Proton dev shell: nix develop ~/.nixos-config#proton
 # The Wine prefix is created in whatever folder you run it from.
+# Run install-git inside the shell if a Windows app needs Git.
 { nixpkgs }:
 let
   pkgs = import nixpkgs {
@@ -15,13 +16,16 @@ in pkgs.mkShell {
   shellHook = ''
     export WINEPREFIX="$PWD/prefix"
     export PROTONPATH=GE-Proton
-      export WINEPATH='C:\Git\cmd'
-    if [ ! -d "$WINEPREFIX/drive_c" ]; then
-      umu-run wineboot -u
-    fi
-    if [ ! -e "$WINEPREFIX/drive_c/Git/cmd/git.exe" ]; then
+    export WINEPATH='C:\Git\cmd'
+
+    install-git() {
+      if [ ! -d "$WINEPREFIX/drive_c" ]; then
+        umu-run wineboot -u
+      fi
       7z x -y ${portableGit} -o"$WINEPREFIX/drive_c/Git" > /dev/null
-    fi
+      echo "Git installed in $WINEPREFIX"
+    }
+
     echo "Proton shell ready - prefix: $WINEPREFIX"
   '';
 }
