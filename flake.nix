@@ -17,7 +17,6 @@
 
   outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, nix-flatpak, ... }: {
     devShells.x86_64-linux.proton = import ./shells/proton.nix { inherit nixpkgs; };
-    devShells.x86_64-linux.app = import ./shells/app.nix { inherit nixpkgs; };
 
     nixosConfigurations.t480 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";

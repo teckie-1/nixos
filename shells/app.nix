@@ -4,6 +4,7 @@
 let
   pkgs = import nixpkgs {
     system = "x86_64-linux";
+      config.permittedInsecurePackages = [ "radicle-node-1.10.3" ];
   };
 in pkgs.mkShell {
   packages = with pkgs; [ git rustup gcc pkg-config glslang radicle-node ];
