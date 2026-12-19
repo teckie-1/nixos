@@ -28,6 +28,11 @@
           runtimeInputs = with pkgs; [ rclone zip ];
           text = builtins.readFile ./dotfiles/scripts/share.sh;
         })
+      (pkgs.writeShellApplication {
+          name = "ns";
+          runtimeInputs = with pkgs; [ fzf nix-search-tv ];
+          text = builtins.readFile "${pkgs.nix-search-tv.src}/nixpkgs.sh";
+        })
     ];
 
     home.pointerCursor = {
@@ -112,6 +117,10 @@
         ];
     };
 
+    programs.nix-search-tv = {
+        enable = true;
+        settings.indexes = [ "nixpkgs" "nixos" "home-manager" "noogle" ];
+    };
 
 
     xdg.configFile."kitty/kitty.conf".source = ./dotfiles/kitty/kitty.conf;
