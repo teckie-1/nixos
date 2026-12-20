@@ -13,14 +13,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak";
+    nix-packages.url = "github:DanielTallon/nix-packages";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, nix-flatpak, ... }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, nix-flatpak, nix-packages, ... }: {
     devShells.x86_64-linux.proton = import ./shells/proton.nix { inherit nixpkgs; };
 
     nixosConfigurations.t480 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit nixpkgs-unstable; };
+      specialArgs = { inherit nixpkgs-unstable nix-packages; };
       modules = [
         ./hosts/t480/configuration.nix
         home-manager.nixosModules.home-manager
@@ -29,7 +30,7 @@
 
     nixosConfigurations.titan = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit nixpkgs-unstable; };
+      specialArgs = { inherit nixpkgs-unstable nix-packages; };
       modules = [
         ./hosts/titan/configuration.nix
         home-manager.nixosModules.home-manager

@@ -5,6 +5,7 @@
     ./hardware-configuration.nix
     ../../common.nix
     ../../modules/airvpn-torrent.nix
+    ../../modules/common-system.nix
   ];
 
 
@@ -25,6 +26,7 @@
   # AMD GPU — amdgpu is in-kernel and usually auto-loads, but enabling
   # graphics explicitly to be sure OpenGL/Vulkan userspace is wired up.
   hardware.graphics.enable = true;
+  boot.initrd.kernelModules = [ "amdgpu" ];
 
   # Disable USB autosuspend
   boot.kernelParams = [ "usbcore.autosuspend=-1" ];
