@@ -47,11 +47,13 @@
 
     nixosConfigurations.cheryl-laptop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
+      specialArgs = { inherit nix-packages; };
       modules = [
         nix-flatpak.nixosModules.nix-flatpak
         ./hosts/cheryl-laptop/configuration.nix
         ./hosts/cheryl-laptop/extras.nix
         ./modules/skykeep.nix
+        ./modules/common-system.nix
       ];
     };
   };
