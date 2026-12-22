@@ -40,7 +40,7 @@
     pkgs.radicle-node
     (pkgs.wrapOBS { plugins = [ pkgs.obs-studio-plugins.obs-vaapi ]; })
   ];
-  nixpgs.config.permittedInsecurePackages = [ "radicle-node-1.10.3" ];
+  nixpkgs.config.permittedInsecurePackages = [ "radicle-node-1.10.3" ];
   hardware.i2c.enable = true;
   users.users.prime.extraGroups = [ "i2c" "wheel" "networkmanager" "dialout"];
   services.udev.packages = [ pkgs.openrgb pkgs.libfido2 ];
