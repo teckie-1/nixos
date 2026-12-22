@@ -1,4 +1,4 @@
-{ config, pkgs, lib, pengvin, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   imports = [
@@ -36,7 +36,6 @@
     pkgs.openrgb
     pkgs.hyperhdr
     pkgs.sbctl
-    pengvin.packages.x86_64-linux.default
     pkgs.radicle-node
     (pkgs.wrapOBS { plugins = [ pkgs.obs-studio-plugins.obs-vaapi ]; })
   ];
