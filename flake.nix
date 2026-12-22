@@ -14,9 +14,10 @@
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     nix-packages.url = "github:DanielTallon/nix-packages";
+    pengvin.url = "git+file:///home/prime/VI/PengVIn";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, nix-flatpak, nix-packages, ... }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, nix-flatpak, nix-packages, pengvin, ... }: {
     devShells.x86_64-linux.proton = import ./shells/proton.nix { inherit nixpkgs; };
 
     nixosConfigurations.t480 = nixpkgs.lib.nixosSystem {
@@ -30,7 +31,7 @@
 
     nixosConfigurations.titan = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit nixpkgs-unstable nix-packages; };
+      specialArgs = { inherit nixpkgs-unstable nix-packages pengvin; };
       modules = [
         ./hosts/titan/configuration.nix
         home-manager.nixosModules.home-manager
