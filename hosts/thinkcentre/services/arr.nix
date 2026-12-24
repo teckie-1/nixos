@@ -16,5 +16,5 @@
   services.radarr     = { enable = true; openFirewall = true; group = "media"; };
   services.bazarr     = { enable = true; openFirewall = true; group = "media"; };
   services.prowlarr   = { enable = true; openFirewall = true; };
-  services.jellyseerr = { enable = true; openFirewall = true; };
+  services.seerr = { enable = true; openFirewall = true; };
 }
