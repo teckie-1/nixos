@@ -125,6 +125,12 @@
 
     xdg.configFile."kitty/kitty.conf".source = ./dotfiles/kitty/kitty.conf;
     xdg.configFile."kitty/font-size.conf".text = "font_size ${toString config.myconfig.kittyFontSize}";
+    # OverTheWire bandit homes are read-only; don't let the ssh kitten copy files there
+    xdg.configFile."kitty/ssh.conf".text = ''
+      hostname *.labs.overthewire.org
+      copy_files none
+      shell_integration no
+    '';
     xdg.configFile."niri/config.kdl" = {
       source =  ./dotfiles/niri/config.kdl;
       force = true;
