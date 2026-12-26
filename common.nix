@@ -98,7 +98,6 @@
           lsbc = "bat -l conf -p";
           img = "imv";
           ff = "jq -s '.[0] * .[1]' $HOME/.config/fastfetch/config.jsonc $HOME/.config/fastfetch/themes/noctalia.jsonc | fastfetch -c -";
-          ssh = "kitty +kitten ssh";
           update-thinkcentre = "nixos-rebuild switch --flake ~/.nixos-config#thinkcentre --target-host thinkcentre --ask-sudo-password";
           update-titan = "nixos-rebuild switch --flake ~/.nixos-config#titan --target-host titan --ask-sudo-password";
           update-cheryl = "nixos-rebuild switch --flake ~/.nixos-config#cheryl-laptop --target-host root@cheryl-laptop";
@@ -111,6 +110,14 @@
             fi
           '')
           (lib.mkOrder 1000 ''
+            # kitty ssh kitten everywhere except OverTheWire (read-only homes break its file copy)
+            ssh() {
+              if [[ "$*" == *overthewire.org* ]]; then
+                command ssh "$@"
+              else
+                kitty +kitten ssh "$@"
+              fi
+            }
             source ${pkgs.zsh-powerlevel10k}/share/zsh/themes/powerlevel10k/powerlevel10k.zsh-theme
             [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
           '')
@@ -125,12 +132,6 @@
 
     xdg.configFile."kitty/kitty.conf".source = ./dotfiles/kitty/kitty.conf;
     xdg.configFile."kitty/font-size.conf".text = "font_size ${toString config.myconfig.kittyFontSize}";
-    # OverTheWire bandit homes are read-only; don't let the ssh kitten copy files there
-    xdg.configFile."kitty/ssh.conf".text = ''
-      hostname *.labs.overthewire.org
-      copy_files none
-      shell_integration no
-    '';
     xdg.configFile."niri/config.kdl" = {
       source =  ./dotfiles/niri/config.kdl;
       force = true;
