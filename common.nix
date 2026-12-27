@@ -98,7 +98,7 @@
           lsbc = "bat -l conf -p";
           img = "imv";
           ff = "jq -s '.[0] * .[1]' $HOME/.config/fastfetch/config.jsonc $HOME/.config/fastfetch/themes/noctalia.jsonc | fastfetch -c -";
-          update-thinkcentre = "nixos-rebuild switch --flake ~/.nixos-config#thinkcentre --target-host thinkcentre --ask-sudo-password";
+          update-thinkcentre = "nixos-rebuild switch --flake ~/.nixos-config#thinkcentre --target-host thinkcentre --build-host thinkcentre --ask-sudo-password";
           update-titan = "nixos-rebuild switch --flake ~/.nixos-config#titan --target-host titan --ask-sudo-password";
           update-cheryl = "nixos-rebuild switch --flake ~/.nixos-config#cheryl-laptop --target-host root@cheryl-laptop";
           update-vps = "nixos-rebuild switch --flake ~/.nixos-config#vps --target-host vps";
