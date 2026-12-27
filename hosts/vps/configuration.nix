@@ -4,7 +4,10 @@
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
     ./disko.nix
-    ./security.nix
+    ../../modules/server.nix
+    ./services/backup.nix
+    ./services/certbot.nix
+    ./services/fail2ban.nix
   ];
 
   boot.loader.grub.enable = true; # disko sets the device
@@ -43,15 +46,8 @@
     allowedUDPPorts = [ 21116 51820 ];
   };
 
-  services.openssh = {
-    enable = true;
-    settings = {
-      PasswordAuthentication = false;
-      KbdInteractiveAuthentication = false;
-      PermitRootLogin = "prohibit-password";
-    };
-  };
-  users.users.root.openssh.authorizedKeys.keyFiles = [ ./authorized_keys ];
+  services.openssh.settings.PermitRootLogin = "prohibit-password";
+  users.users.root.openssh.authorizedKeys.keys = import ../../modules/ssh-keys.nix;
   # Password for Contabo's VNC console only (SSH stays key-only)
   users.users.root.hashedPasswordFile = "/etc/root-password-hash";
 
@@ -63,27 +59,7 @@
     wants = [ "wg-quick-wg0.service" ];
   };
 
-  # Nightly restic backup to B2
-  systemd.services.vps-backup = {
-    description = "VPS backup to Backblaze B2";
-    wants = [ "network-online.target" ];
-    after = [ "network-online.target" "docker.service" ];
-    path = with pkgs; [ restic sqlite docker ];
-    serviceConfig.Type = "oneshot";
-    script = builtins.readFile ./vps-backup.sh;
-  };
-  systemd.timers.vps-backup = {
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnCalendar = "*-*-* 10:00";
-      RandomizedDelaySec = "15m";
-      Persistent = true;
-    };
-  };
-
-  environment.systemPackages = with pkgs; [ git restic sqlite tree wget ];
-  programs.neovim = { enable = true; defaultEditor = true; };
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  environment.systemPackages = [ pkgs.sqlite ];
 
   system.stateVersion = "26.11";
 }

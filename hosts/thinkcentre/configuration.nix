@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ../../modules/server.nix
       ./services/homebridge.nix
       ./services/arr.nix
     ];
@@ -56,56 +57,18 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."admin" = {
     isNormalUser = true;
-    openssh.authorizedKeys.keys = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGsTUFEZmCmOFWK4/IIFszNYGnFjEjbY5zmIAME4jyW2 yubikey-1"
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC4eoz7dCBcU3Ai0eC5ewBvZbVDO8Q8Cb4OrL2/NIq2O yubikey-2"
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOy9Sq1X0XMpUaJo0IPFkiiX3xWNlck4hnGH/uj5I11F batphone"
-    ];
+    openssh.authorizedKeys.keys = import ../../modules/ssh-keys.nix;
     description = "admin";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [];
   };
 
-  #================================#
-  #       SSH HARDENING            #
-  #================================#
-
-  services.openssh = {
-      enable = true;
-      settings = {
-        PasswordAuthentication = false;
-        PermitRootLogin = "no";
-        KbdInteractiveAuthentication = false;
-      };
-    };
-
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
-
-  # Enable flakes / new nix commands
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
-  # List packages installed in system profile.
-  # You can use https://search.nixos.org/ to find more packages (and options).
-  
-  #===============================#
-  #     ENVOIROMENT PACKAGES      #
-  #===============================#
-    
-   environment.systemPackages = with pkgs; [
-     wget
-     git
-     tree
-   ];
 
   #===============================#
   #       SYSTEM PROGRAMS         #
   #===============================#
-
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
-  };
 
   programs.starship = {
       enable = true;
@@ -114,7 +77,6 @@
           command_timeout = 1300;
         };
      };
-
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -127,7 +89,6 @@
   #===============================#
   #   SYSTEM SERVICES             #
   #===============================#
-
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];

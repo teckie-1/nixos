@@ -1,0 +1,6 @@
+# Public keys allowed to log in to servers
+[
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGsTUFEZmCmOFWK4/IIFszNYGnFjEjbY5zmIAME4jyW2 yubikey-1"
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC4eoz7dCBcU3Ai0eC5ewBvZbVDO8Q8Cb4OrL2/NIq2O yubikey-2"
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOy9Sq1X0XMpUaJo0IPFkiiX3xWNlck4hnGH/uj5I11F batphone"
+]
