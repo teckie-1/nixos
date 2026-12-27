@@ -1,4 +1,4 @@
-{ config, pkgs, lib, nixpkgs-unstable, ... }:
+{ config, pkgs, lib, nixpkgs-unstable, luciole, ... }:
 
 {
   imports = [ ./modules/kitty.nix ./modules/printing.nix ./modules/gitleaks-hook.nix ];
@@ -233,6 +233,10 @@
   services.gnome.gcr-ssh-agent.enable = false;
 
   services.gvfs.enable = true;
+  nix.settings = {
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+  };
   services.pcscd.enable = true;
   services.upower.enable = true;
   services.greetd = {
@@ -370,6 +374,7 @@
     fastfetch
     jq
     noctalia
+    luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
     yazi
     claude-code
     bitwarden-desktop
