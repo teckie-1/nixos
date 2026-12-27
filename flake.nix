@@ -12,11 +12,15 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     nix-packages.url = "github:DanielTallon/nix-packages";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, nix-flatpak, nix-packages, ... }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, nix-flatpak, nix-packages, disko, ... }: {
     devShells.x86_64-linux.proton = import ./shells/proton.nix { inherit nixpkgs; };
 
     nixosConfigurations.t480 = nixpkgs.lib.nixosSystem {
@@ -44,6 +48,14 @@
           ./hosts/thinkcentre/configuration.nix
         ];
       };
+
+    nixosConfigurations.vps = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        disko.nixosModules.disko
+        ./hosts/vps/configuration.nix
+      ];
+    };
 
     nixosConfigurations.cheryl-laptop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
