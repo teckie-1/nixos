@@ -6,6 +6,7 @@ in
 {
   # ZNC certificate: same certbot setup, /etc/letsencrypt comes back from the backup
   environment.systemPackages = [ certbot ];
+  services.alerts.units = [ "certbot-renew" ];
   systemd.services.certbot-renew = {
     description = "Renew Let's Encrypt certificates";
     wants = [ "network-online.target" ];

@@ -4,6 +4,8 @@
 {
   imports = [ ../../../modules/restic-b2.nix ];
 
+  services.alerts.units = [ "vps-backup" ];
+
   services.b2Backup = {
     enable = true;
     name = "vps-backup";

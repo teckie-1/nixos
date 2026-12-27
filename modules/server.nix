@@ -2,6 +2,8 @@
 { lib, pkgs, ... }:
 
 {
+  imports = [ ./alerts.nix ];
+
   services.openssh = {
     enable = true;
     settings = {
