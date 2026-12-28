@@ -25,13 +25,13 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC4eoz7dCBcU3Ai0eC5ewBvZbVDO8Q8Cb4OrL2/NIq2O yubikey-2"
   ];
 
-  # OS: pulls YOUR repo nightly, applies on next reboot
+  # OS: pulls YOUR repo nightly, applies right away (kernel on next boot)
   system.autoUpgrade = {
     enable = true;
     flake = "github:teckie-1/nixos#cheryl-laptop";
     dates = "04:00";
-    randomizedDelaySec = "45min";
-    operation = "boot";
+    randomizedDelaySec = "5min";
+    operation = "switch";
   };
 
   nix.gc = {
