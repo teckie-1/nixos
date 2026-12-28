@@ -63,4 +63,8 @@
 
   system.stateVersion = "26.11";
   sops.defaultSopsFile = ../../secrets/vps.yaml;
-  sops.secrets.alerts-webhook.path = "/etc/alerts/webhook"; }
+  sops.secrets.alerts-webhook.path = "/etc/alerts/webhook";
+  sops.secrets.restic-env.path = "/etc/restic/env";
+  sops.secrets.restic-password.path = "/etc/restic/password";
+  }
+
