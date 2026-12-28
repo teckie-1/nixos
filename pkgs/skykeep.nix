@@ -26,11 +26,11 @@
 
 stdenv.mkDerivation rec {
   pname = "skykeep";
-  version = "0.1.42";
+  version = "0.4.0";
 
   src = fetchurl {
     url = "https://github.com/YashwanthKamireddi/Skykeep/releases/download/v${version}/Skykeep-linux-amd64.deb";
-    hash = "sha256-7Q4/h//oxZdGuGdSzTvKjULB9pCE/nd3J7CKIHvc7hU=";
+    hash = "sha256-ignR5UVNEm0ZbPTAmxvXw2Ivc4kBhOKkrZ+vJ2KdM4s=";
   };
 
   nativeBuildInputs = [
