@@ -8,6 +8,7 @@
     ./services/backup.nix
     ./services/certbot.nix
     ./services/fail2ban.nix
+    ./services/secrets.nix
   ];
 
   boot.loader.grub.enable = true; # disko sets the device
@@ -62,9 +63,5 @@
   environment.systemPackages = [ pkgs.sqlite ];
 
   system.stateVersion = "26.11";
-  sops.defaultSopsFile = ../../secrets/vps.yaml;
-  sops.secrets.alerts-webhook.path = "/etc/alerts/webhook";
-  sops.secrets.restic-env.path = "/etc/restic/env";
-  sops.secrets.restic-password.path = "/etc/restic/password";
-  }
+}
 
