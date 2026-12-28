@@ -1,0 +1,8 @@
+creation_rules:
+  - path_regex: secrets/vps\.yaml$
+    key_groups:
+      - pgp:
+          - 4EB747206AE1B7885D2B176296F1AF6F22C6B37D!
+          - BC01476C59F0F9C16CD26EA23442FE41873BAFB4!
+        age:
+          - age168s3azqv7cwwg7r29zxl0c0zrk2tj2s2ppjr2hru7pkrrtrn8snsxnquvc

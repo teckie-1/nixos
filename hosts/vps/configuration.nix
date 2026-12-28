@@ -62,4 +62,5 @@
   environment.systemPackages = [ pkgs.sqlite ];
 
   system.stateVersion = "26.11";
-}
+  sops.defaultSopsFile = ../../secrets/vps.yaml;
+  sops.secrets.alerts-webhook.path = "/etc/alerts/webhook"; }

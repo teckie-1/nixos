@@ -19,9 +19,13 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     nix-packages.url = "github:DanielTallon/nix-packages";
     luciole.url = "github:noctalia-dev/luciole/cachix";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, nix-flatpak, nix-packages, disko, luciole, ... }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, nix-flatpak, nix-packages, disko, luciole, sops-nix, ... }: {
     devShells.x86_64-linux.proton = import ./shells/proton.nix { inherit nixpkgs; };
 
     nixosConfigurations.t480 = nixpkgs.lib.nixosSystem {
@@ -54,6 +58,7 @@
       system = "x86_64-linux";
       modules = [
         disko.nixosModules.disko
+        sops-nix.nixosModules.sops
         ./hosts/vps/configuration.nix
       ];
     };
