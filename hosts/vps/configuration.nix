@@ -49,8 +49,6 @@
 
   services.openssh.settings.PermitRootLogin = "prohibit-password";
   users.users.root.openssh.authorizedKeys.keys = import ../../modules/ssh-keys.nix;
-  # Password for Contabo's VNC console only (SSH stays key-only)
-  users.users.root.hashedPasswordFile = "/etc/root-password-hash";
 
   # Containers stay on Docker Compose
   virtualisation.docker.enable = true;
