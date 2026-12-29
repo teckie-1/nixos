@@ -33,6 +33,7 @@
           runtimeInputs = with pkgs; [ fzf nix-search-tv ];
           text = builtins.readFile "${pkgs.nix-search-tv.src}/nixpkgs.sh";
         })
+      (pkgs.qutebrowser.override { enableWideVine = true; })
     ];
 
     home.pointerCursor = {
@@ -131,6 +132,10 @@
     };
 
 
+    xdg.configFile."noctalia/user-templates.toml".source = ./dotfiles/noctalia/user-templates.toml;
+    xdg.configFile."noctalia/qutebrowser-start.css".source = ./dotfiles/noctalia/qutebrowser-start.css;
+    xdg.configFile."qutebrowser/config.py".source = ./dotfiles/qutebrowser/config.py;
+    xdg.configFile."qutebrowser/start.html".source = ./dotfiles/qutebrowser/start.html;
     xdg.configFile."kitty/kitty.conf".source = ./dotfiles/kitty/kitty.conf;
     xdg.configFile."kitty/font-size.conf".text = "font_size ${toString config.myconfig.kittyFontSize}";
     xdg.configFile."niri/config.kdl" = {

@@ -1,0 +1,4 @@
+# qutebrowser start page colors, re-rendered when the wallpaper changes
+[theme.templates.user.qutebrowser-start]
+input_path = "qutebrowser-start.css"
+output_path = "~/.config/qutebrowser/noctalia/start.css"
