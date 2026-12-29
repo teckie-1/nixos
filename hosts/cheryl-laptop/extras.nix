@@ -34,6 +34,17 @@
     operation = "switch";
   };
 
+  # Stay awake on AC so remote access keeps working (screen can still blank)
+  programs.dconf.profiles = let
+    stayAwake = {
+      lockAll = true;
+      settings."org/gnome/settings-daemon/plugins/power".sleep-inactive-ac-type = "nothing";
+    };
+  in {
+    user.databases = [ stayAwake ];
+    gdm.databases = [ stayAwake ];  # login screen suspends too
+  };
+
   nix.gc = {
     automatic = true;
     dates = "weekly";
