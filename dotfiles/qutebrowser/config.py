@@ -14,6 +14,10 @@ c.fonts.default_size = "10pt"
 
 # dark pages
 c.colors.webpage.preferred_color_scheme = "dark"
+# force it on sites with no dark theme (changes need a full restart)
+c.colors.webpage.darkmode.enabled = True
+c.colors.webpage.darkmode.policy.page = "smart"   # leave already-dark pages alone
+c.colors.webpage.darkmode.policy.images = "never"  # don't invert pictures
 
 # blocking and annoyances
 c.content.blocking.method = "both"
@@ -33,3 +37,9 @@ c.url.default_page = start
 # wallpaper colors from noctalia (the file only exists once its template is on)
 if (config.configdir / "noctalia" / "colors.py").exists():
     config.source("noctalia/colors.py")
+
+# wgu stays light so it's readable in the sun
+# (keep this below the noctalia colors, which set a black page background)
+c.colors.webpage.bg = "white"
+with config.pattern("*://*.wgu.edu/*") as wgu:
+    wgu.colors.webpage.darkmode.enabled = False
