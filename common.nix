@@ -104,6 +104,7 @@
           update-cheryl = "nixos-rebuild switch --flake ~/.nixos-config#cheryl-laptop --target-host root@cheryl-laptop";
           update-vps = "nixos-rebuild switch --flake ~/.nixos-config#vps --target-host vps";
           gta6 = "shell nixpkgs#appimage-run nixpkgs#git nixpkgs#cargo nixpkgs#rustc nixpkgs#gcc -c appimage-run ./VILauncher_2.2.1_amd64.AppImage";
+          jarvis = "ssh -t vps jarvis";
         };
         initContent = lib.mkMerge [
           (lib.mkOrder 100 ''

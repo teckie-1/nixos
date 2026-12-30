@@ -25,4 +25,12 @@ in
      chown -R hermes:hermes "$dest"
    '';
   };
+  environment.systemPackages = [
+    (pkgs.writeShellScriptBin "jarvis" ''
+      exec sudo -u hermes env HOME=/var/lib/hermes \
+       HERMES_HOME=/var/lib/hermes/.hermes \
+       PATH=${unstable.claude-code}/bin:$PATH \
+       hermes "$@"
+    '')
+  ];
 }
