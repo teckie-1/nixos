@@ -11,15 +11,18 @@ in
     enable = true;
     addToSystemPackages = true;
     extraPackages = [ unstable.claude-code ];
-    extraPlugins = [
-      (pkgs.runCommand "claude-subscription-directsdk" { } ''
-        cp -r ${hermes-plugins}/claude-subscription-directsdk $out
-      '')
-     ];
     settings = {
-      plugins.enabled = [ "claude-subscription-directsdk" ];
       model.provider = "claude-subscription-directsdk-experimental";
       model.default = "sonnet";
     };
+  };
+  system.activationScripts.hermes-claude-plugin = {
+    deps = [ "hermes-agent-setup" ];
+    text = ''
+      dest=/var/lib/hermes/.hermes/plugins/claude-subscription-directsdk
+      rm -rf "$dest"
+      cp -r --no-preserve=mode ${hermes-plugins}/claude-subscription-directsdk "$dest"
+     chown -R hermes:hermes "$dest"
+   '';
   };
 }
