@@ -23,9 +23,14 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hermes-agent.url = "github:NousResearch/hermes-agent";
+    hermes-plugins = {
+      url = "github:NousResearch/hermes-official-plugins";
+      flake = false;
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, nix-flatpak, nix-packages, disko, luciole, sops-nix, ... }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, nix-flatpak, nix-packages, disko, luciole, sops-nix, hermes-agent, hermes-plugins, ... }: {
     devShells.x86_64-linux.proton = import ./shells/proton.nix { inherit nixpkgs; };
 
     nixosConfigurations.t480 = nixpkgs.lib.nixosSystem {
@@ -56,9 +61,11 @@
 
     nixosConfigurations.vps = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
+      specialArgs = { inherit nixpkgs-unstable hermes-plugins; };
       modules = [
         disko.nixosModules.disko
         sops-nix.nixosModules.sops
+        hermes-agent.nixosModules.default
         ./hosts/vps/configuration.nix
       ];
     };

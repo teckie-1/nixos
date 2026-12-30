@@ -9,6 +9,7 @@
     ./services/certbot.nix
     ./services/fail2ban.nix
     ./services/secrets.nix
+    ./services/hermes.nix
   ];
 
   boot.loader.grub.enable = true; # disko sets the device
