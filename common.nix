@@ -175,6 +175,13 @@
         "application/vnd.ms-excel" = "onlyoffice-desktopeditors.desktop";
         "application/vnd.ms-powerpoint" = "onlyoffice-desktopeditors.desktop";
 
+        "text/html" = "org.qutebrowser.qutebrowser.desktop";
+        "application/xhtml+xml" = "org.qutebrowser.qutebrowser.desktop";
+        "x-scheme-handler/http" = "org.qutebrowser.qutebrowser.desktop";
+        "x-scheme-handler/https" = "org.qutebrowser.qutebrowser.desktop";
+        "x-scheme-handler/about" = "org.qutebrowser.qutebrowser.desktop";
+        "x-scheme-handler/unknown" = "org.qutebrowser.qutebrowser.desktop";
+
         "x-scheme-handler/bitwarden" = "bitwarden.desktop";
         "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
         "x-scheme-handler/discord" = "vesktop.desktop";

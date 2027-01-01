@@ -387,7 +387,7 @@ binds {
     Mod+Space hotkey-overlay-title="Run an Application: noctalia" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+L hotkey-overlay-title="Lock the Screen" { spawn "noctalia" "msg" "session" "lock"; }
     Mod+H hotkey-overlay-title="Open Home" { spawn "noctalia" "msg" "panel-toggle" "control-center" "home"; }
-    Mod+B hotkey-overlay-title="Open a Browser: firefox" { spawn "firefox"; }
+    Mod+B hotkey-overlay-title="Open a Browser: qutebrowser" { spawn "qutebrowser"; }
     Mod+N hotkey-overlay-title="Open Notifications" { spawn "noctalia" "msg" "panel-toggle" "control-center" "notifications"; }
     Mod+M hotkey-overlay-title="Open Mail: thunderbird" { spawn "thunderbird"; }
 
