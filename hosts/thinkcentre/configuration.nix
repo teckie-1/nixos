@@ -11,6 +11,7 @@
       ../../modules/server.nix
       ./services/homebridge.nix
       ./services/arr.nix
+      ./services/qbittorrent.nix
     ];
 
   # Use the systemd-boot EFI boot loader.

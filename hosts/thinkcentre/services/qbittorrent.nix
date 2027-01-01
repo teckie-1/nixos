@@ -1,0 +1,93 @@
+{ config, pkgs, lib, ... }:
+
+let
+  ns = "airvpn";
+  webPort = 8080;
+  # reserved in AirVPN Client Area -> Forwarded ports
+  torrentPort = 64920;
+  resolv = pkgs.writeText "airvpn-resolv.conf" "nameserver 10.128.0.1\n";
+  confine = {
+    NetworkNamespacePath = "/run/netns/${ns}";
+    BindReadOnlyPaths = [ "${resolv}:/etc/resolv.conf" ];
+    # nscd's unix socket would otherwise resolve DNS outside the tunnel
+    InaccessiblePaths = [ "-/run/nscd" ];
+  };
+in
+{
+  systemd.services."netns-${ns}" = {
+    description = "Network namespace for AirVPN";
+    before = [ "wireguard-${ns}.service" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = [
+        "${pkgs.iproute2}/bin/ip netns add ${ns}"
+        "${pkgs.iproute2}/bin/ip -n ${ns} link set lo up"
+      ];
+      ExecStop = "${pkgs.iproute2}/bin/ip netns del ${ns}";
+    };
+  };
+
+  networking.wireguard.interfaces.${ns} = {
+    ips = [ "10.158.6.128/32" ];
+    mtu = 1320;
+    privateKeyFile = "/etc/wireguard/airvpn.key";
+    interfaceNamespace = ns;
+    peers = [{
+      name = "airvpn";
+      publicKey = "PyLCXAQT8KkM4T+dUsOQfn+Ub3pGxfGlxkIApuig+hk=";
+      presharedKeyFile = "/etc/wireguard/airvpn.psk";
+      endpoint = "198.44.157.61:1637";
+      allowedIPs = [ "0.0.0.0/0" ];
+      persistentKeepalive = 15;
+    }];
+  };
+
+  systemd.services."wireguard-${ns}" = {
+    requires = [ "netns-${ns}.service" ];
+    after = [ "netns-${ns}.service" ];
+  };
+
+  services.qbittorrent = {
+    enable = true;
+    group = "media";
+    webuiPort = webPort;
+    torrentingPort = torrentPort;
+  };
+
+  systemd.services.qbittorrent = {
+    bindsTo = [ "netns-${ns}.service" ];
+    requires = [ "wireguard-${ns}.service" ];
+    after = [ "netns-${ns}.service" "wireguard-${ns}.service" ];
+    # don't start (and fill the root disk) if the SSD isn't mounted
+    unitConfig.RequiresMountsFor = "/srv/media";
+    serviceConfig = confine // {
+      PrivateUsers = lib.mkForce false;
+      UMask = "0002";
+    };
+  };
+
+  # Forward port 8080 on the host to the web UI inside the namespace
+  systemd.sockets.qbittorrent-proxy = {
+    wantedBy = [ "sockets.target" ];
+    listenStreams = [
+      "127.0.0.1:${toString webPort}"
+      "192.168.0.148:${toString webPort}"
+    ];
+    # bind even if the LAN address isn't up yet at boot
+    socketConfig.FreeBind = true;
+  };
+
+  # allow it on the wired interface only
+  networking.firewall.interfaces.eno1.allowedTCPPorts = [ webPort ];
+
+  systemd.services.qbittorrent-proxy = {
+    requires = [ "qbittorrent.service" "qbittorrent-proxy.socket" ];
+    after = [ "qbittorrent.service" "qbittorrent-proxy.socket" ];
+    serviceConfig = {
+      ExecStart = "${config.systemd.package}/lib/systemd/systemd-socket-proxyd 127.0.0.1:${toString webPort}";
+      NetworkNamespacePath = "/run/netns/${ns}";
+      DynamicUser = true;
+    };
+  };
+}
