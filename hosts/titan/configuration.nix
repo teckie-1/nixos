@@ -49,6 +49,15 @@
   # not in common.nix — add as needed.
   hardware.graphics.enable32Bit = true;
 
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      glib
+      gtk3
+      webkitgtk_4_1
+    ];
+  };
+
   programs.steam = {
     enable = true;
     gamescopeSession.enable = true;
