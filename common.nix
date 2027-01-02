@@ -435,6 +435,7 @@
     backblaze-b2
     cisco-packet-tracer_9
     slack
+    gparted
 
 
 
